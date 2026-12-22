@@ -47,7 +47,8 @@ $ uvx parseback derive Qwen/Qwen3-8B --save qwen3-8b
 Saved to qwen3-8b/tokenizer_config.json
 ```
 
-(The output is folded here to save space.) An engine that reads `response_template` can now serve the model:
+(The output is folded here to save space.) vLLM 0.35 or newer can now serve the model, and so can
+[other engines][engines]:
 
 ```console
 $ vllm serve Qwen/Qwen3-8B --tokenizer qwen3-8b \
@@ -123,10 +124,12 @@ What we have measured so far, with commands that you can run yourself:
   all.
 - **Text that 11 models wrote** in the Berkeley Function Calling Leaderboard: of the 9,341 replies that the benchmark
   says are right, 9,338 are read right. In [Evidence][evidence] is what happened to the other three.
+- **vLLM 0.35.0 and SGLang 1.0.1**, serving Qwen3 0.6B with a derived template: they read 12 of 12 replies just like
+  Transformers, whole and streamed.
 
-What we have not done yet is to run vLLM or SGLang with a derived template from end to end. Their parsers started as
-copies of the one in Transformers, and a test keeps parseback within what they accept, but that is not the same. If
-you try, please [tell us how it went](https://github.com/nulleondev/parseback/discussions).
+Older versions of vLLM and SGLang do not start with a derived template. Nor have we run them with other models yet: a
+test keeps parseback within what they accept, but that is not the same. If you try, please
+[tell us how it went](https://github.com/nulleondev/parseback/discussions).
 
 ## Limits
 

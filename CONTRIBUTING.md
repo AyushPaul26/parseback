@@ -46,8 +46,8 @@ $ uv run pytest
 
 - **The proof is the referee.** If a change makes a probe pass by weakening the probe, it is not a fix.
 - **Refuse instead of guessing.** A clear `Underivable` is better than a template that is quietly wrong.
-- **Everything that parseback writes must work in Transformers 5.16, vLLM and SGLang**, and not only in the newest
-  parser. `test_engines_can_serve_it` has the list of what they accept.
+- **Everything that parseback writes must work in Transformers 5.16, vLLM 0.35 and SGLang 1.0.1**, and not only in the
+  newest parser. `test_engines_can_serve_it` has the list of what they accept.
 - **Patterns must be safe on any text.** See [Bounded patterns](docs/how-it-works.md#bounded-patterns).
 - **Small and readable.** There are no plugins and no options that nobody asked for. Comments say why, not what.
 

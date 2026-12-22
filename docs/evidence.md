@@ -49,6 +49,25 @@ To run it again: `uv run benchmarks/bfcl.py`. It takes the data and the models a
   and prints them in another, and the model follows what it is asked. Of the replies that BFCL says are right, the
   derived template reads 99 of 1,027 for the 10B model and 45 of 725 for the 3B one. [Limits](limits.md) tells more.
 
+## Engines
+
+[`benchmarks/engines.py`](../benchmarks/engines.py) asks a running engine for tool calls, takes the tokens that the
+model wrote, and compares what the engine made of them with what Transformers does. It asks everything twice, for a
+whole answer and for a stream. [A workflow](../.github/workflows/engines.yml) runs it on a CPU, with
+[Qwen3 0.6B](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca) and the template
+that parseback derives for it.
+
+| Engine | Replies | With calls | With reasoning | Read the same |
+| --- | ---: | ---: | ---: | ---: |
+| vLLM 0.35.0 | 12 | 10 | 6 | 12 |
+| SGLang 1.0.1 | 12 | 10 | 6 | 12 |
+
+The calls have lists, objects, quotes, markup, a tool with a hyphen in its name, and two calls in one reply. Blanks at
+the start and the end of the reasoning and the content are not compared.
+
+This is one small model and one format, calls as JSON in tags. There is no CPU image of SGLang 1.0.1, so its source was
+installed in the image of 1.0.0.
+
 ## Chat templates of real models
 
 [Models](models.md) has the round trip for 89 models. They were picked by hand to cover as many formats and publishers
@@ -70,6 +89,6 @@ than 0.2 seconds on a laptop.
 
 ## What has not been measured
 
-- vLLM, SGLang and TRL with a derived template, from end to end.
-- Models running with a derived template. The replies above were written for BFCL, by whoever ran it.
+- TRL with a derived template, from end to end.
+- vLLM and SGLang with other models and other formats than the one above, or on a GPU.
 - How much better or worse a derived template does than the parser that an engine already has for the same model.

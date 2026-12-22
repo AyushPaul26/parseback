@@ -5,12 +5,15 @@ puts it there. If `DIR` is new or empty, the tokenizer of the model is copied th
 
 This page tells what each engine did in December 2026, and how we know.
 
-| | Reads `response_template` since | How we know |
+| | Reads what parseback writes since | How we know |
 | --- | --- | --- |
-| Transformers | 5.13, but parseback needs 5.16 | the tests run on 5.16.0, 5.19.0 and the newest version |
-| vLLM | 0.32 | read in the documentation and the source of 0.35.0, not run |
-| SGLang | 0.5.23 | read in the source of 1.0.1, not run |
+| Transformers | 5.16 | the tests run on 5.16.0, 5.19.0 and the newest version |
+| vLLM | 0.35 | [run](evidence.md#engines), and read in its source |
+| SGLang | 1.0.1 | [run](evidence.md#engines), and read in its source |
 | TRL | 1.8 | read in the source of 1.20.0, not run |
+
+Older versions of vLLM (from 0.32) and SGLang (from 0.5.23) can read a `response_template` too, but do not start with
+these: they know neither the `join` option, which every derived template uses, nor a field called `reasoning_content`.
 
 ## Transformers
 
@@ -53,6 +56,8 @@ From [its documentation](https://docs.vllm.ai/en/latest/features/tool_calling/):
 - They only parse. Requests for strict tools, for a required or named tool choice, or with
   `parallel_tool_calls=false` are rejected.
 - A call that does not parse is dropped.
+
+It leaves the line breaks around the reasoning and the content in place, which Transformers removes.
 
 vLLM has its own copy of the parser, which cannot read calls written as Python code.
 

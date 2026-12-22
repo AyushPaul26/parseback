@@ -5,8 +5,8 @@ discuss any of it, or to add something, [start a discussion](https://github.com/
 
 ## Next
 
-- **Run the engines for real.** Serve a few models in vLLM and SGLang with a derived template, and publish what
-  happens. Everything so far was measured with the parser of Transformers.
+- **Run more models in the engines.** vLLM and SGLang [serve one small model](docs/evidence.md#engines) with a derived
+  template. Other formats come next, and TRL.
 - **`check --engine vllm`.** Say if an engine will refuse a template before you start the server, since each accepts a
   little less than Transformers does.
 - **OLMo 3 and Apertus.** They write calls in ways that are refused today. Good first issues for somebody who likes
