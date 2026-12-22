@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+benchmarks/data/
+
+# Never publish these.
+.env*
+*.gguf
+*.safetensors

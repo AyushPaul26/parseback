@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|header_start|>assistant<|header_end|>\n\n",
+  "fields": {
+    "content": {
+      "close": "<|eot|>",
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "(?=\\{\\s{0,64}\"name\"\\s{0,64}:)",
+      "close_pattern": "(?<=\\})\\s{0,64};\\s{0,64}(?=\\{\\s{0,64}\"name\"\\s{0,64}:)|<\\|eot\\|>",
+      "content": "json",
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{content.name}",
+          "arguments": "{content.parameters}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

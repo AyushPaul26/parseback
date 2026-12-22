@@ -1,0 +1,38 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|role|>assistant<|middle|>",
+  "fields": {
+    "reasoning_content": {
+      "open": "<think>",
+      "close": "</think>",
+      "content": "text"
+    },
+    "content": {
+      "close": [
+        "<|end|>",
+        "</think>",
+        "<|calls_begin|>",
+        "<|calls_end|>"
+      ],
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "<\\|call_begin\\|>(?P<id>functions\\.(?P<name>[^\\s:]{1,256}):\\d{1,9})<\\|call_args\\|>",
+      "close": "<|call_end|>",
+      "content": "json",
+      "transform": {
+        "id": "{id}",
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{content}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

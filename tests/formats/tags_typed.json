@@ -1,0 +1,40 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|assistant|>",
+  "fields": {
+    "reasoning_content": {
+      "open": "<think>",
+      "close": "</think>",
+      "content": "text"
+    },
+    "content": {
+      "close": [
+        "<|end|>",
+        "</think>",
+        "<calls>",
+        "</calls>"
+      ],
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "<invoke name=\"(?P<name>[^\\s\"]{1,256})\">",
+      "close": "</invoke>",
+      "content": "xml-inline",
+      "content_args": {
+        "tag_pattern": "<parameter name=\"(?P<key>[^\\n\"]{1,256})\" string=\"\\w{1,64}\">(?P<value>.*?)(?:</parameter>|(?=<parameter name=\")|(?=</invoke>))"
+      },
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{content}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

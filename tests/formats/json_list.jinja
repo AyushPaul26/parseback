@@ -1,0 +1,21 @@
+{#- All the calls in one JSON list, ids of exactly nine characters, and no header before a reply. -#}
+{%- for message in messages %}
+    {%- if message.role == 'user' %}
+        {{- '[INST] ' + message.content + '[/INST]' }}
+    {%- elif message.role == 'tool' %}
+        {{- '[TOOL_RESULTS] {"content": ' + message.content | tojson + ', "call_id": "' + message.tool_call_id }}
+        {{- '"}[/TOOL_RESULTS]' }}
+    {%- elif message.tool_calls %}
+        {%- if message.content %}{{- raise_exception('Content next to tool calls is not supported.') }}{% endif %}
+        {{- '[TOOL_CALLS] [' }}
+        {%- for call in message.tool_calls %}
+            {%- if call.id | length != 9 %}{{- raise_exception('Ids need nine characters.') }}{% endif %}
+            {%- if not loop.first %}{{- ', ' }}{% endif %}
+            {{- '{"name": "' + call.function.name + '", "arguments": ' + call.function.arguments | tojson }}
+            {{- ', "id": "' + call.id + '"}' }}
+        {%- endfor %}
+        {{- ']</s>' }}
+    {%- else %}
+        {{- ' ' + message.content + '</s>' }}
+    {%- endif %}
+{%- endfor %}

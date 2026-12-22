@@ -1,0 +1,39 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|start|>assistant",
+  "fields": {
+    "reasoning_content": {
+      "open": "<|channel|>analysis<|message|>",
+      "close": "<|end|>",
+      "content": "text"
+    },
+    "content": {
+      "open": [
+        "<|channel|>final<|message|>",
+        "<|channel|>commentary<|message|>"
+      ],
+      "close": [
+        "<|return|>",
+        "<|end|>"
+      ],
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "to=functions\\.(?P<name>[^\\s<]{1,256})(?=[\\s<])(?:(?!<\\|message\\|>).){0,100}<\\|message\\|>",
+      "close": "<|call|>",
+      "content": "json",
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{content}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

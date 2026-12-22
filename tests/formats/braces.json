@@ -1,0 +1,41 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|turn>model\n",
+  "fields": {
+    "reasoning_content": {
+      "open": "<|channel>thought",
+      "close": "<channel|>",
+      "content": "text"
+    },
+    "content": {
+      "close": "<turn|>",
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "<\\|tool_call>call:(?P<name>[^\\s\\{]{1,256})",
+      "close": "<tool_call|>",
+      "content": "json",
+      "content_args": {
+        "unquoted_keys": true,
+        "string_delims": [
+          [
+            "<|\"|>",
+            "<|\"|>"
+          ]
+        ]
+      },
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{content}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

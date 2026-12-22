@@ -1,0 +1,21 @@
+{#- Every part of a reply is a message of its own: reasoning, content and calls differ in their channel. -#}
+{%- for message in messages %}
+    {%- if message.role == 'tool' %}
+        {{- '<|start|>functions.' + message.name + '<|message|>' + message.content + '<|end|>' }}
+    {%- elif message.role == 'assistant' %}
+        {%- if message.reasoning_content %}
+            {{- '<|start|>assistant<|channel|>analysis<|message|>' + message.reasoning_content + '<|end|>' }}
+        {%- endif %}
+        {%- if message.content %}
+            {{- '<|start|>assistant<|channel|>final<|message|>' + message.content }}
+            {{- '<|end|>' if message.tool_calls else '<|return|>' }}
+        {%- endif %}
+        {%- for call in message.tool_calls or [] %}
+            {{- '<|start|>assistant to=functions.' + call.function.name + '<|channel|>commentary json<|message|>' }}
+            {{- call.function.arguments | tojson + '<|call|>' }}
+        {%- endfor %}
+    {%- else %}
+        {{- '<|start|>' + message.role + '<|message|>' + message.content + '<|end|>' }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}{{- '<|start|>assistant' }}{% endif %}

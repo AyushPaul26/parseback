@@ -1,0 +1,33 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": [
+    "[/INST]",
+    "[/TOOL_RESULTS]"
+  ],
+  "fields": {
+    "content": {
+      "close": [
+        "</s>",
+        "[/INST]"
+      ],
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open": "[TOOL_CALLS]",
+      "close": "</s>",
+      "content": "json",
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{arguments}"
+        }
+      },
+      "transform_each": true
+    }
+  }
+}

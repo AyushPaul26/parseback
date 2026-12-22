@@ -1,0 +1,29 @@
+{#- Tags that say whether a value is text, and a prompt that always decides whether there is reasoning. -#}
+{%- for message in messages %}
+    {%- if message.role == 'assistant' %}
+        {{- '<|assistant|>' }}
+        {%- if message.reasoning_content %}
+            {{- '<think>' + message.reasoning_content + '</think>' }}
+        {%- else %}
+            {{- '</think>' }}
+        {%- endif %}
+        {{- message.content }}
+        {%- if message.tool_calls %}
+            {{- '\n\n<calls>\n' }}
+            {%- for call in message.tool_calls %}
+                {{- '<invoke name="' + call.function.name + '">\n' }}
+                {%- for key, value in call.function.arguments | items %}
+                    {{- '<parameter name="' + key + '" string="' + ('true' if value is string else 'false') + '">' }}
+                    {{- value if value is string else value | tojson }}
+                    {{- '</parameter>\n' }}
+                {%- endfor %}
+                {{- '</invoke>\n' }}
+            {%- endfor %}
+            {{- '</calls>' }}
+        {%- endif %}
+        {{- '<|end|>' }}
+    {%- else %}
+        {{- '<|' + message.role + '|>' + message.content }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}{{- '<|assistant|>' + ('<think>' if thinking else '</think>') }}{% endif %}

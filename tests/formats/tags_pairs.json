@@ -1,0 +1,35 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|assistant|>\n",
+  "fields": {
+    "reasoning_content": {
+      "open": "<think>",
+      "close": "</think>",
+      "content": "text"
+    },
+    "content": {
+      "close": "</think>",
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open_pattern": "<tool_call>(?P<name>[^\\s<]{1,256})",
+      "close": "</tool_call>",
+      "content": "xml-inline",
+      "content_args": {
+        "tag_pattern": "<arg_key>(?P<key>[^\\n<]{1,256})</arg_key>\\s{0,64}<arg_value>(?P<value>.*?)(?:</arg_value>|(?=<arg_key>)|(?=</tool_call>))"
+      },
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{name}",
+          "arguments": "{content}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

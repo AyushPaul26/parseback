@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "role": "assistant"
+  },
+  "start_anchor": "<|im_start|>assistant\n",
+  "fields": {
+    "reasoning_content": {
+      "open": "<think>",
+      "close": "</think>",
+      "content": "text"
+    },
+    "content": {
+      "close": "<|im_end|>",
+      "content": "text",
+      "repeats": true,
+      "join": ""
+    },
+    "tool_calls": {
+      "open": "<tool_call>",
+      "close": "</tool_call>",
+      "content": "json",
+      "transform": {
+        "type": "function",
+        "function": {
+          "name": "{content.name}",
+          "arguments": "{content.arguments}"
+        }
+      },
+      "repeats": true
+    }
+  }
+}

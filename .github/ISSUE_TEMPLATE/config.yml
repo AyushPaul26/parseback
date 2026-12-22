@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/nulleondev/parseback/discussions
+    about: Ask how to use parseback, tell how it went with an engine, or propose something
+  - name: Security problem
+    url: https://github.com/nulleondev/parseback/security/advisories/new
+    about: Report it in private, please

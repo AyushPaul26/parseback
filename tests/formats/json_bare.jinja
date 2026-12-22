@@ -1,0 +1,15 @@
+{#- JSON calls with nothing around them, which only their first key tells from content. -#}
+{%- macro header(role) %}{{- '<|header_start|>' + role + '<|header_end|>\n\n' }}{% endmacro %}
+{%- for message in messages %}
+    {%- if message.role == 'tool' %}
+        {{- header('ipython') + message.content + '<|eot|>' }}
+    {%- else %}
+        {{- header(message.role) + message.content }}
+        {%- for call in message.tool_calls or [] %}
+            {%- if not loop.first %}{{- '; ' }}{% endif %}
+            {{- '{"name": "' + call.function.name + '", "parameters": ' + call.function.arguments | tojson + '}' }}
+        {%- endfor %}
+        {{- '<|eot|>' }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}{{- header('assistant') }}{% endif %}

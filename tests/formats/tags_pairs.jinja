@@ -1,0 +1,25 @@
+{#- A tag for every key and another for its value. -#}
+{%- for message in messages %}
+    {%- if message.role == 'tool' %}
+        {{- '<|observation|>\n<tool_response>\n' + message.content + '\n</tool_response>' }}
+    {%- else %}
+        {{- '<|' + message.role + '|>\n' }}
+        {%- if message.role == 'assistant' %}
+            {{- '<think>' + (message.reasoning_content or '') + '</think>\n' }}
+        {%- endif %}
+        {{- message.content }}
+        {%- for call in message.tool_calls or [] %}
+            {{- '\n<tool_call>' + call.function.name + '\n' }}
+            {%- for key, value in call.function.arguments | items %}
+                {{- '<arg_key>' + key + '</arg_key>\n<arg_value>' }}
+                {{- value if value is string else value | tojson }}
+                {{- '</arg_value>\n' }}
+            {%- endfor %}
+            {{- '</tool_call>' }}
+        {%- endfor %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|assistant|>\n' }}
+    {%- if enable_thinking is defined and not enable_thinking %}{{- '<think></think>\n' }}{% endif %}
+{%- endif %}

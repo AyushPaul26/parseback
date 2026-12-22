@@ -1,0 +1,30 @@
+{#- Something close to JSON: keys have no quotes, and strings have a token of their own instead. -#}
+{%- macro write(value) %}
+    {%- if value is string %}{{- '<|"|>' + value + '<|"|>' }}
+    {%- elif value is mapping %}
+        {{- '{' }}
+        {%- for key, item in value | items %}{{- ',' if not loop.first }}{{- key + ':' + write(item) }}{% endfor %}
+        {{- '}' }}
+    {%- elif value is iterable %}
+        {{- '[' }}
+        {%- for item in value %}{{- ',' if not loop.first }}{{- write(item) }}{% endfor %}
+        {{- ']' }}
+    {%- else %}{{- value | tojson }}
+    {%- endif %}
+{%- endmacro %}
+{%- for message in messages %}
+    {%- if message.role == 'tool' %}
+        {{- '<|tool_response>' + message.content + '<tool_response|>' }}
+    {%- else %}
+        {{- '<|turn>' + ('model' if message.role == 'assistant' else message.role) + '\n' }}
+        {%- if message.reasoning_content %}
+            {{- '<|channel>thought\n' + message.reasoning_content + '\n<channel|>' }}
+        {%- endif %}
+        {{- message.content }}
+        {%- for call in message.tool_calls or [] %}
+            {{- '<|tool_call>call:' + call.function.name + write(call.function.arguments) + '<tool_call|>' }}
+        {%- endfor %}
+        {{- '<turn|>\n' }}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}{{- '<|turn>model\n' }}{% endif %}

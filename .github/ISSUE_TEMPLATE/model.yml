@@ -1,0 +1,32 @@
+name: A model does not work
+description: The chat template of a model is refused, or something does not come back as it was
+labels: [model]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Its id on the Hugging Face Hub. If it is not public, paste its chat template at the end.
+      placeholder: org/model
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What parseback says
+      description: The output of `parseback derive org/model`, or of `parseback check org/model`
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `parseback --version`
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: For instance, a reply of the model that is not read well. Leave out anything private.

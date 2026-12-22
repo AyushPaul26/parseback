@@ -1,0 +1,21 @@
+{#- Calls are printed by id only, so the name of the tool must be read from it. -#}
+{%- for message in messages %}
+    {{- '<|role|>' + message.role + '<|middle|>' }}
+    {%- if message.role == 'tool' %}{{- '## Return of ' + message.tool_call_id + '\n' }}{% endif %}
+    {%- if message.role == 'assistant' %}
+        {{- '<think>' + (message.reasoning_content or '') + '</think>' }}
+    {%- endif %}
+    {{- message.content or '' }}
+    {%- if message.tool_calls %}
+        {{- '<|calls_begin|>' }}
+        {%- for call in message.tool_calls %}
+            {{- '<|call_begin|>' + call.id + '<|call_args|>' + call.function.arguments | tojson + '<|call_end|>' }}
+        {%- endfor %}
+        {{- '<|calls_end|>' }}
+    {%- endif %}
+    {{- '<|end|>' }}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|role|>assistant<|middle|>' }}
+    {{- '<think></think>' if thinking is defined and not thinking else '<think>' }}
+{%- endif %}

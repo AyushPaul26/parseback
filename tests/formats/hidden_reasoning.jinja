@@ -1,0 +1,6 @@
+{#- The prompt opens the reasoning, and the history drops it. There are no tool calls. -#}
+{%- for message in messages %}
+    {%- set content = message.content.split('</think>')[-1].lstrip() %}
+    {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>\n' }}
+{%- endfor %}
+{%- if add_generation_prompt %}{{- '<|im_start|>assistant\n<think>\n' }}{% endif %}
