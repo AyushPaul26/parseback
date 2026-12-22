@@ -100,7 +100,6 @@ def test_no_chat_template(tmp_path):
         ({"tokenizer_config_json": {"chat_template": 5}}, "chat template is not text"),
         ({"tokenizer_config_json": {"chat_template": {"default": ["x"]}}}, "chat template is not text"),
     ],
-    ids=str,
 )
 def test_files_that_make_no_sense(tmp_path, files, complaint):
     """They come from strangers, so they get a message and not a traceback."""
