@@ -7,9 +7,9 @@ from typing import Any
 
 from .calls import Field, Say, read_calls
 from .chat import ChatFormat, RenderError
-from .layout import Layout, read_layout
+from .layout import Layout, after_user, read_layout
 from .probe import CALL_A, DIALECTS, ID, KEY_1, RESULT, TOOLS, USER, Call, Dialect
-from .text import after, one_or_many, unique
+from .text import one_or_many, unique
 
 # In the Harmony format, what a model says before it calls a tool has a channel of its own, which chat templates
 # never print. See https://github.com/openai/harmony/blob/main/docs/format.md
@@ -38,7 +38,7 @@ def _say(chat: ChatFormat, dialect: Dialect, layout: Layout | None = None, **var
                 text = chat.render(conversation, TOOLS, **variables)
         except RenderError:
             return None
-        text = after(text, USER)
+        text = after_user(text)
         if not all(mark in text for name, arguments in calls for mark in (name, *arguments)):
             return None
         text = re.sub(rf"{ID}[a-z]", ID, text)

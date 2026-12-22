@@ -58,7 +58,7 @@ number next to a name is an index. So parseback prints a few messages that diffe
 - a text and a number as the value of an argument, for templates that write the type next to it
 - a value with markup, for templates that quote it, as in `<![CDATA[...]]>`
 
-### Three ways to write a call
+### Four ways to write a call
 
 The arguments decide which of the content parsers of the standard can read a call:
 

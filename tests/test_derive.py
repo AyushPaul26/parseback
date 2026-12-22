@@ -99,6 +99,7 @@ def test_what_follows_a_name_does_not_limit_names(header):
 
 ARGUMENTS = "{% for k, v in f.arguments | items %}"
 REFUSED = [
+    (ChatFormat("# Not a chat template"), "does not print the user's message"),
     (ChatFormat("{% for m in messages %}{{ m.content }}{% endfor %}"), "nothing in the prompt marks where"),
     (
         ChatFormat("<|user|>{{ messages[0].content }}{% if add_generation_prompt %}<|assistant|>{% endif %}"),

@@ -55,6 +55,13 @@ class _Renders:
     resumed: str  # the generation prompt after the result of a tool call
 
 
+def after_user(text: str) -> str:
+    """What the chat template prints after the user message."""
+    if USER not in text:
+        raise Underivable("the template does not print the user's message")
+    return after(text, USER)
+
+
 def read_layout(chat: ChatFormat, dialect: Dialect, **variables: Any) -> Layout:
     seen = _render(chat, dialect, **variables)
     anchor = _anchor(seen)
@@ -74,18 +81,18 @@ def read_layout(chat: ChatFormat, dialect: Dialect, **variables: Any) -> Layout:
 
 
 def _render(chat: ChatFormat, dialect: Dialect, **variables: Any) -> _Renders:
-    def after_user(*messages: Message, **extra: Any) -> str:
+    def render(*messages: Message, **extra: Any) -> str:
         conversation = [{"role": "user", "content": USER}, *messages]
-        return after(chat.render(conversation, TOOLS, **variables, **extra), USER)
+        return after_user(chat.render(conversation, TOOLS, **variables, **extra))
 
     def attempt(*messages: Message, needs: tuple[str, str] = ("", ""), **extra: Any) -> str:
         try:
-            text = after_user(*messages, **extra)
+            text = render(*messages, **extra)
         except RenderError:
             return ""
         return text if needs[0] in text and needs[1] in after(text, needs[0]) else ""
 
-    reply = after_user(dialect.message(CONTENT))
+    reply = render(dialect.message(CONTENT))
     if CONTENT not in reply:
         raise Underivable("the template does not print the assistant's content")
     # Some templates only keep reasoning that led to a tool call.
@@ -93,8 +100,8 @@ def _render(chat: ChatFormat, dialect: Dialect, **variables: Any) -> _Renders:
     acted = "" if thought else attempt(dialect.message("", REASONING, [CALL_A]), needs=(REASONING, NAME_A))
     call = dialect.message(calls=[CALL_A])
     return _Renders(
-        bare=after_user(),
-        prompt=after_user(add_generation_prompt=True),
+        bare=render(),
+        prompt=render(add_generation_prompt=True),
         reply=reply,
         thought=thought or acted,
         next_mark=CONTENT if thought else NAME_A,
