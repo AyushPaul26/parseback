@@ -56,6 +56,9 @@ From [its documentation](https://docs.vllm.ai/en/latest/features/tool_calling/):
 - They only parse. Requests for strict tools, for a required or named tool choice, or with
   `parallel_tool_calls=false` are rejected.
 - A call that does not parse is dropped.
+- There is also a `beam` parser. It reads a `response_template` too, and can force calls, because it makes a grammar
+  from it. But it is meant for Beam models, and its grammar opens every reply with reasoning unless `enable_thinking` is
+  false. We have not tried it with a derived template.
 
 It leaves the line breaks around the reasoning and the content in place, which Transformers removes.
 

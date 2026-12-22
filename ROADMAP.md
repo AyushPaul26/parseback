@@ -7,18 +7,22 @@ discuss any of it, or to add something, [start a discussion](https://github.com/
 
 - **Run more models in the engines.** vLLM and SGLang [serve one small model](docs/evidence.md#engines) with a derived
   template. Other formats come next, and TRL.
-- **`check --engine vllm`.** Say if an engine will refuse a template before you start the server, since each accepts a
-  little less than Transformers does.
-- **OLMo 3 and Apertus.** They write calls in ways that are refused today. Good first issues for somebody who likes
-  puzzles.
+- **[`check --engine vllm`](https://github.com/nulleondev/parseback/issues/3).** Say if an engine will refuse a
+  template before you start the server, since each accepts a little less than Transformers does.
+- **[OLMo 3](https://github.com/nulleondev/parseback/issues/5) and
+  [Apertus](https://github.com/nulleondev/parseback/issues/6).** They write calls in ways that are refused today. Both
+  can mostly be done, but have cases that a pattern gets wrong. For somebody who likes puzzles, not for a first
+  contribution.
 
 ## Later
 
 - **An option to forgive mistakes of the model**, such as a call that is not closed before the next one starts.
-- **A warning when the instructions of a chat template show a different format from the one it prints**, as in Falcon 3.
+- **[A warning](https://github.com/nulleondev/parseback/issues/4) when the instructions of a chat template show a
+  different format from the one it prints**, as in Falcon 3.
 - **Arguments as nested tags**, for MiniMax M3.
 - **A GitHub Action** that runs `parseback check` in the repository of a model.
-- **A report as JSON**, for tools that want to read it.
+- **[A report as JSON](https://github.com/nulleondev/parseback/issues/2)**, for tools that want to read it. This is a
+  good first issue.
 
 ## Not planned
 

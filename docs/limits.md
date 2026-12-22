@@ -32,6 +32,7 @@ In gpt-oss it is the content next to a tool call: its chat template prints it in
 | --- | --- | --- |
 | Python calls that are not in a list | OLMo 3 | refused |
 | The name of the tool as a JSON key, `{"get_weather": {...}}` | Apertus | refused |
+| A chat template that wants its tools without `{"type": "function", "function": ...}` around them | Apertus | refused |
 | Objects and lists written as nested tags | MiniMax M3 | those arguments fail |
 | Keys without quotes, when they have symbols, as in `{$gt: 3}` | Gemma 4 | calls with such a key fail |
 | A prompt that already writes the mark that opens a call | functionary 3.2 | messages with more than one part fail |
@@ -73,5 +74,6 @@ Formats with tags do not write types, so the parser needs the schema of the tool
 ## What the engines do with it
 
 vLLM's `hf` parser reads calls but cannot force them: it rejects requests with a required or a named tool choice, and
-strict tools. If you need those, the parser that vLLM has for your model is the better choice, if there is one. See
-[Engines](engines.md).
+strict tools. If you need those, the parser that vLLM has for your model is the better choice, if there is one. Its
+`beam` parser can force calls with a `response_template`, but is meant for Beam models. See
+[Engines](engines.md#vllm).
